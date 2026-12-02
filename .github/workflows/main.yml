@@ -43,7 +43,14 @@ jobs:
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          unzip -oq HyperTheme.zip
+          ZIP_FILE=$(find . -maxdepth 1 -type f -name "*.zip" | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ERROR: 仓库根目录未找到 .zip 文件，请先到 Code 页面上传并 Commit！"
+            ls -la
+            exit 1
+          fi
+          echo "使用压缩包: $ZIP_FILE"
+          unzip -oq "$ZIP_FILE"
           PROJECT_DIR="HyperTheme"
 
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
